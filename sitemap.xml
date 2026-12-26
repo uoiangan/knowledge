@@ -8,6 +8,15 @@
     <loc>https://uoiangan.github.io/knowledge/analog/devices</loc>
     <lastmod>2026-12-26T10:08:28.405Z</lastmod>
   </url><url>
+    <loc>https://uoiangan.github.io/knowledge/analog/exam-devices</loc>
+    <lastmod>2026-12-26T11:01:35.127Z</lastmod>
+  </url><url>
+    <loc>https://uoiangan.github.io/knowledge/analog/exam-feedback</loc>
+    <lastmod>2026-12-26T11:01:35.127Z</lastmod>
+  </url><url>
+    <loc>https://uoiangan.github.io/knowledge/analog/exam-opamp</loc>
+    <lastmod>2026-12-26T11:01:35.128Z</lastmod>
+  </url><url>
     <loc>https://uoiangan.github.io/knowledge/analog/feedback</loc>
     <lastmod>2026-12-26T10:09:15.722Z</lastmod>
   </url><url>
@@ -15,7 +24,7 @@
     <lastmod>2026-12-26T10:10:03.560Z</lastmod>
   </url><url>
     <loc>https://uoiangan.github.io/knowledge/analog/</loc>
-    <lastmod>2026-12-26T10:16:23.135Z</lastmod>
+    <lastmod>2026-12-26T11:03:02.955Z</lastmod>
   </url><url>
     <loc>https://uoiangan.github.io/knowledge/analog/linear</loc>
     <lastmod>2026-12-26T10:09:15.747Z</lastmod>
@@ -29,8 +38,11 @@
     <loc>https://uoiangan.github.io/knowledge/circuits/bridges</loc>
     <lastmod>2026-12-26T10:13:26.783Z</lastmod>
   </url><url>
+    <loc>https://uoiangan.github.io/knowledge/circuits/exam-circuits</loc>
+    <lastmod>2026-12-26T11:01:35.132Z</lastmod>
+  </url><url>
     <loc>https://uoiangan.github.io/knowledge/circuits/</loc>
-    <lastmod>2026-12-26T10:16:23.134Z</lastmod>
+    <lastmod>2026-12-26T11:03:02.954Z</lastmod>
   </url><url>
     <loc>https://uoiangan.github.io/knowledge/circuits/nodes</loc>
     <lastmod>2026-12-26T10:06:01.354Z</lastmod>
@@ -53,6 +65,15 @@
     <loc>https://uoiangan.github.io/knowledge/complex/contour</loc>
     <lastmod>2026-12-26T10:13:32.358Z</lastmod>
   </url><url>
+    <loc>https://uoiangan.github.io/knowledge/complex/exam-complex</loc>
+    <lastmod>2026-12-26T11:01:35.131Z</lastmod>
+  </url><url>
+    <loc>https://uoiangan.github.io/knowledge/complex/exam-delta</loc>
+    <lastmod>2026-12-26T11:01:35.132Z</lastmod>
+  </url><url>
+    <loc>https://uoiangan.github.io/knowledge/complex/exam-transforms</loc>
+    <lastmod>2026-12-26T11:01:35.132Z</lastmod>
+  </url><url>
     <loc>https://uoiangan.github.io/knowledge/complex/fourier</loc>
     <lastmod>2026-12-26T10:10:00.203Z</lastmod>
   </url><url>
@@ -60,7 +81,7 @@
     <lastmod>2026-12-26T10:10:28.659Z</lastmod>
   </url><url>
     <loc>https://uoiangan.github.io/knowledge/complex/</loc>
-    <lastmod>2026-12-26T10:16:23.133Z</lastmod>
+    <lastmod>2026-12-26T11:03:02.953Z</lastmod>
   </url><url>
     <loc>https://uoiangan.github.io/knowledge/complex/laplace</loc>
     <lastmod>2026-12-26T10:13:31.360Z</lastmod>
@@ -80,11 +101,14 @@
     <loc>https://uoiangan.github.io/knowledge/cpp/classes</loc>
     <lastmod>2026-12-26T10:12:05.327Z</lastmod>
   </url><url>
+    <loc>https://uoiangan.github.io/knowledge/cpp/exam-cpp</loc>
+    <lastmod>2026-12-26T11:01:35.132Z</lastmod>
+  </url><url>
     <loc>https://uoiangan.github.io/knowledge/cpp/functions</loc>
     <lastmod>2026-12-26T10:12:05.283Z</lastmod>
   </url><url>
     <loc>https://uoiangan.github.io/knowledge/cpp/</loc>
-    <lastmod>2026-12-26T10:16:23.137Z</lastmod>
+    <lastmod>2026-12-26T11:03:02.958Z</lastmod>
   </url><url>
     <loc>https://uoiangan.github.io/knowledge/cpp/input</loc>
     <lastmod>2026-12-26T10:12:05.178Z</lastmod>
@@ -95,8 +119,23 @@
     <loc>https://uoiangan.github.io/knowledge/digital/boolean</loc>
     <lastmod>2026-12-26T10:13:17.955Z</lastmod>
   </url><url>
+    <loc>https://uoiangan.github.io/knowledge/digital/exam-bases</loc>
+    <lastmod>2026-12-26T11:01:35.128Z</lastmod>
+  </url><url>
+    <loc>https://uoiangan.github.io/knowledge/digital/exam-chips</loc>
+    <lastmod>2026-12-26T11:01:35.130Z</lastmod>
+  </url><url>
+    <loc>https://uoiangan.github.io/knowledge/digital/exam-combinational</loc>
+    <lastmod>2026-12-26T11:01:35.130Z</lastmod>
+  </url><url>
+    <loc>https://uoiangan.github.io/knowledge/digital/exam-counters</loc>
+    <lastmod>2026-12-26T11:01:35.131Z</lastmod>
+  </url><url>
+    <loc>https://uoiangan.github.io/knowledge/digital/exam-storage</loc>
+    <lastmod>2026-12-26T11:01:35.131Z</lastmod>
+  </url><url>
     <loc>https://uoiangan.github.io/knowledge/digital/</loc>
-    <lastmod>2026-12-26T10:16:23.138Z</lastmod>
+    <lastmod>2026-12-26T11:03:02.959Z</lastmod>
   </url><url>
     <loc>https://uoiangan.github.io/knowledge/digital/logic</loc>
     <lastmod>2026-12-26T10:14:05.364Z</lastmod>
@@ -107,11 +146,44 @@
     <loc>https://uoiangan.github.io/knowledge/dsa/dp</loc>
     <lastmod>2026-12-26T10:12:05.035Z</lastmod>
   </url><url>
+    <loc>https://uoiangan.github.io/knowledge/dsa/exam-01</loc>
+    <lastmod>2026-12-26T11:01:35.123Z</lastmod>
+  </url><url>
+    <loc>https://uoiangan.github.io/knowledge/dsa/exam-02</loc>
+    <lastmod>2026-12-26T11:01:35.124Z</lastmod>
+  </url><url>
+    <loc>https://uoiangan.github.io/knowledge/dsa/exam-03</loc>
+    <lastmod>2026-12-26T11:01:35.124Z</lastmod>
+  </url><url>
+    <loc>https://uoiangan.github.io/knowledge/dsa/exam-04</loc>
+    <lastmod>2026-12-26T11:01:35.125Z</lastmod>
+  </url><url>
+    <loc>https://uoiangan.github.io/knowledge/dsa/exam-05</loc>
+    <lastmod>2026-12-26T11:01:35.125Z</lastmod>
+  </url><url>
+    <loc>https://uoiangan.github.io/knowledge/dsa/exam-06</loc>
+    <lastmod>2026-12-26T11:01:35.125Z</lastmod>
+  </url><url>
+    <loc>https://uoiangan.github.io/knowledge/dsa/exam-07</loc>
+    <lastmod>2026-12-26T11:03:01.756Z</lastmod>
+  </url><url>
+    <loc>https://uoiangan.github.io/knowledge/dsa/exam-08</loc>
+    <lastmod>2026-12-26T11:01:35.126Z</lastmod>
+  </url><url>
+    <loc>https://uoiangan.github.io/knowledge/dsa/exam-09</loc>
+    <lastmod>2026-12-26T11:01:35.126Z</lastmod>
+  </url><url>
+    <loc>https://uoiangan.github.io/knowledge/dsa/exam-10</loc>
+    <lastmod>2026-12-26T11:01:35.126Z</lastmod>
+  </url><url>
+    <loc>https://uoiangan.github.io/knowledge/dsa/exam-11</loc>
+    <lastmod>2026-12-26T11:01:35.127Z</lastmod>
+  </url><url>
     <loc>https://uoiangan.github.io/knowledge/dsa/graphs</loc>
     <lastmod>2026-12-26T10:12:05.231Z</lastmod>
   </url><url>
     <loc>https://uoiangan.github.io/knowledge/dsa/</loc>
-    <lastmod>2026-12-26T10:16:23.136Z</lastmod>
+    <lastmod>2026-12-26T11:03:02.957Z</lastmod>
   </url><url>
     <loc>https://uoiangan.github.io/knowledge/dsa/linear</loc>
     <lastmod>2026-12-26T10:12:05.235Z</lastmod>
@@ -126,13 +198,13 @@
     <lastmod>2026-12-26T10:12:05.006Z</lastmod>
   </url><url>
     <loc>https://uoiangan.github.io/knowledge/</loc>
-    <lastmod>2026-12-26T10:16:23.140Z</lastmod>
+    <lastmod>2026-12-26T11:03:02.961Z</lastmod>
   </url><url>
     <loc>https://uoiangan.github.io/knowledge/methods/evidence</loc>
     <lastmod>2026-12-26T10:13:19.773Z</lastmod>
   </url><url>
     <loc>https://uoiangan.github.io/knowledge/methods/</loc>
-    <lastmod>2026-12-26T10:16:23.139Z</lastmod>
+    <lastmod>2026-12-26T11:03:02.961Z</lastmod>
   </url><url>
     <loc>https://uoiangan.github.io/knowledge/methods/modeling</loc>
     <lastmod>2026-12-26T10:13:19.738Z</lastmod>
@@ -143,6 +215,12 @@
     <loc>https://uoiangan.github.io/knowledge/methods/tools</loc>
     <lastmod>2026-12-26T10:13:19.764Z</lastmod>
   </url><url>
+    <loc>https://uoiangan.github.io/knowledge/probability/exam-distribution</loc>
+    <lastmod>2026-12-26T11:01:35.133Z</lastmod>
+  </url><url>
+    <loc>https://uoiangan.github.io/knowledge/probability/</loc>
+    <lastmod>2026-12-26T11:03:02.959Z</lastmod>
+  </url><url>
     <loc>https://uoiangan.github.io/knowledge/projects/agents</loc>
     <lastmod>2026-12-26T10:13:39.854Z</lastmod>
   </url><url>
@@ -150,7 +228,7 @@
     <lastmod>2026-12-26T10:14:21.814Z</lastmod>
   </url><url>
     <loc>https://uoiangan.github.io/knowledge/projects/</loc>
-    <lastmod>2026-12-26T10:16:23.139Z</lastmod>
+    <lastmod>2026-12-26T11:03:02.960Z</lastmod>
   </url><url>
     <loc>https://uoiangan.github.io/knowledge/projects/motion</loc>
     <lastmod>2026-12-26T10:14:22.501Z</lastmod>
