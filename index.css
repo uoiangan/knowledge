@@ -494,3 +494,23 @@ body:has(.search-container.active,.global-graph-outer.active,dialog[open]){overf
  .fn-shell .fn-paper :is(.sheet,.table-container,.gridview,pre,.katex,.katex-display){overflow:visible!important}
 }
 
+.fn-shell .fn-chapterbar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:1.2em 0 1.9em}
+.fn-shell .fn-chapterbar a{display:flex;align-items:center;gap:9px;background:var(--faint);border:1px solid var(--hair);border-radius:10px;padding:12px 11px;color:var(--ink);font:600 14px/1.52 var(--sans);text-decoration:none}
+.fn-shell .fn-chapterbar span{color:var(--brand);font:600 13px/1.3 var(--mono);letter-spacing:.02em}
+.fn-shell .fn-chapterbar a:hover,.fn-shell .fn-chapterbar a:focus-visible{color:var(--brand);background:var(--wash);border-color:var(--brand)}
+.fn-index:has(.fn-chapterbar)>h3{font:700 1.18em/1.65 var(--sans);margin:31px 0 3px;color:var(--ink);scroll-margin-top:16px}
+.fn-index:has(.fn-chapterbar)>h3+p{margin:0 0 11px;font-size:.88em;color:var(--soft)}
+.fn-pdemo .fn-lreset{color:var(--brand);font:600 14px/1.4 var(--sans);padding:7px 10px;border-radius:8px;background:var(--wash)}
+.fn-pdemo .fn-lcanvas{max-width:435px;margin:10px auto 0}
+.fn-shell .fn-pdemo .fn-lcanvas svg{display:block;margin:0 auto;width:100%;height:auto;overflow:visible;max-width:100%;font:600 15px var(--sans)}
+.fn-pdemo .fn-lrange{display:flex;gap:8px;align-items:center;max-width:450px;margin:0 auto 10px;padding:0 6px}
+.fn-pdemo .fn-lrange output{font:600 15px/1.45 var(--mono);min-width:9ch;color:var(--brand)}
+.fn-pdemo .fn-lrange input{accent-color:var(--brand);width:100%;min-width:0;height:38px;cursor:pointer}
+.fn-pdemo .fn-qresult b{font-size:clamp(16px,2.8vw,21px);letter-spacing:.01em}
+@media(max-width:1100px){.fn-shell .fn-chapterbar{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.fn-shell .fn-chapterbar{gap:7px}.fn-shell .fn-chapterbar a{padding:9px 8px;gap:6px;font-size:13px}.fn-shell .fn-chapterbar span{font-size:12px}.fn-pdemo .fn-lrange output{font-size:13px}.fn-shell .fn-pdemo .fn-lcanvas svg{font-size:16px}.fn-pdemo .fn-qrow strong{font-size:15px}}
+@media(max-width:360px){.fn-shell .fn-chapterbar{grid-template-columns:minmax(0,1fr)}}
+@media print{.fn-pdemo .fn-lreset,.fn-pdemo .fn-lrange input{display:none}.fn-pdemo{break-inside:avoid}}
+
+@media(min-width:361px) and (max-width:1100px){.fn-shell .fn-chapterbar a:last-child:nth-child(odd){grid-column:1/-1}}
+

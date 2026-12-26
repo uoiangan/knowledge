@@ -64,8 +64,118 @@ function setupReading(web=false){
   else host.prepend(lesson)
   draw()
  }
+function probabilityLabs(){
+  const slug=document.body.dataset.slug
+  if(slug==='probability/index'){
+   const index=q('.fn-index')
+   if(!index||index.querySelector('.fn-chapterbar'))return
+   const headings=Array.from(index.children).filter(h=>h.tagName==='H3'&&h.id)
+   if(!headings.length)return
+   const nav=document.createElement('nav')
+   nav.className='fn-chapterbar'
+   nav.setAttribute('aria-label','按章节跳转')
+   for(const [i,h] of headings.entries()){
+    const a=document.createElement('a'),num=document.createElement('span')
+    num.textContent=String(i+1).padStart(2,'0')
+    a.append(num,h.textContent.replace(/^第\s*\d+\s*章\s*/,'').trim())
+    a.href='#'+encodeURIComponent(h.id)
+    a.setAttribute('data-router-ignore','true')
+    a.setAttribute('data-no-popover','true')
+    nav.append(a)
+   }
+   headings[0].before(nav)
+   return
+  }
+  const region=slug==='probability/exam-region'
+  if(!region&&slug!=='probability/exam-convolution')return
+  const host=q('article.fn-paper')
+  if(!host||host.querySelector('.fn-pdemo'))return
+  const heading=Array.from(host.querySelectorAll('h3')).find(n=>n.textContent.includes(region?'曲边区域':'均匀变量之和'))
+  if(!heading)return
+  const title=region?'条件改变了，分母也变了':'拖动 z，观察两段区间的交集'
+  const box=document.createElement('section')
+  box.className='fn-quant fn-pdemo'
+  box.setAttribute('aria-label',title)
+  const controls=region?'<div class="fn-qtabs"><button type="button" data-mode="slice">X = 1/2</button><button type="button" data-mode="band">X &gt; 1/2</button></div>':''
+  const range=region?'min="15" max="30" value="20" step="1" aria-label="阈值 b"':'min="0" max="60" value="48" step="1" aria-label="总和 z"'
+  box.innerHTML='<div class="fn-qrow"><strong>'+title+'</strong><button class="fn-lreset" type="button">重置</button></div>'+controls+
+    '<div class="fn-lcanvas"></div><div class="fn-lrange"><output></output><input type="range" '+range+'></div><div class="fn-qresult" aria-live="polite"></div>'
+  const slider=box.querySelector('input'),surface=box.querySelector('.fn-lcanvas'),out=box.querySelector('output'),answer=box.querySelector('.fn-qresult')
+  const buttons=box.querySelectorAll('button[data-mode]')
+  let band=false
+  const blue='var(--brand)',amber='var(--amber)',grey='var(--soft)',green='var(--green)',gold='var(--tail)'
+  const line=(x,y,u,v,c=grey,w=1.3,dash='')=>'<path d="M'+x+' '+y+'L'+u+' '+v+'" stroke="'+c+'" stroke-width="'+w+'" stroke-dasharray="'+dash+'" fill="none"/>'
+  const word=(x,y,s,c=grey,a='middle')=>'<text x="'+x+'" y="'+y+'" text-anchor="'+a+'" fill="'+c+'">'+s+'</text>'
+  const dot=(x,y,c,r=3.5)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'"/>'
+  const path=(d,fill,c='none',width=0)=>'<path d="'+d+'" stroke="'+c+'" fill="'+fill+'" stroke-width="'+width+'"/>'
+  const show=(height,alt,ink)=>{surface.innerHTML='<svg viewBox="0 0 368 '+height+'" role="img" width="100%" aria-label="'+alt+'">'+ink+'</svg>'}
+  const nice=n=>String(+n.toFixed(3))
+  function drawRegion(){
+   const n=Number(slider.value),b=n/60,r=Math.sqrt(b)
+   const cut=n===20?'1/3':n===15?'1/4':n===30?'1/2':n+'/60'
+   const x=t=>65+t*212,y=t=>237-t*212
+   // Traverse y=x² exactly with a quadratic Bezier, from t=u back to t=v.
+   const parabola=(u,v)=>'Q'+x((u+v)/2)+' '+y(u*v)+' '+x(v)+' '+y(v*v)
+   const zone=l=>'M'+x(l)+' '+y(l)+' L'+x(1)+' '+y(1)+parabola(1,l)+'Z'
+   const spot='M'+x(.5)+' '+y(b)+'H'+x(r)+parabola(r,.5)+'Z'
+   let ink=path(zone(0),'var(--wash)',blue,1.8)
+   if(band)ink+='<g opacity=".27">'+path(zone(.5),blue)+'</g>'+path(zone(.5),'none',blue,1.6)
+   ink+=line(51,y(0),303,y(0))+line(x(0),246,x(0),12)+word(310,242,'x')+word(77,16,'y')
+   ink+=word(53,254,'0')+word(x(1),256,'1')+word(x(.5),256,'1/2',blue)+word(51,y(1)+4,'1')
+   ink+=line(x(1),y(1)+3,x(1),y(0),grey,1,'3 5')+line(x(.5),y(.25),x(.5),y(0),blue,1.4,'4 4')
+   ink+=word(154,99,'y = x',blue)+word(312,108,'y = x²',blue)
+   ink+=line(x(0),y(b),x(.93),y(b),amber,1.6,'5 4')+word(58,y(b)+5,cut,amber,'end')
+   if(band){
+    ink+=path(spot,gold,amber,1.2)+dot(x(r),y(b),amber,2.4)
+   }else{
+    ink+=line(x(.5),y(.25),x(.5),y(.5),blue,7)
+    if(b>.25)ink+=line(x(.5),y(.25),x(.5),y(b),gold,7)
+    ink+=dot(x(.5),y(.25),blue,2.6)+dot(x(.5),y(.5),blue,2.6)+dot(x(.5),y(b),amber,3)
+   }
+   const p=band?12*(b*(r-.5)-(r*r*r-.125)/3):4*(b-.25)
+   const value=n===15?' = 0':!band&&n===30?' = 1':n===20&&!band?' = 1/3':' ≈ '+Math.max(0,p).toFixed(4)
+   const formula='P(Y ≤ '+cut+' | X '+(band?'&gt;':'=')+' 1/2)'+value
+   const explanation=n===15?'区域在 x ≥ 1/2 处都满足 y 严格大于 1/4，落入事件的概率为 0。':band?'蓝色右半块的面积是 1/12。取 x 在 1/2 至 √b 之间的橙色部分，用它的面积除以 1/12。':'竖线从 1/4 到 1/2。橙色部分长 b − 1/4，除以整段长度 1/4。'
+   show(264,band?'右半块中位于水平线下方的面积占比':'固定横坐标后竖线位于水平线下方的长度占比',ink)
+   out.textContent='b = '+cut
+   slider.setAttribute('aria-valuetext',cut)
+   answer.innerHTML='<b>'+formula+'</b><span>'+explanation+'</span>'
+   buttons.forEach(a=>a.setAttribute('aria-pressed',String((a.dataset.mode==='band')===band)))
+  }
+  function drawSum(){
+   const z=Number(slider.value)/20,l=Math.max(0,z-2),u=Math.min(1,z),density=Math.max(0,u-l)/2
+   const x=t=>84+(t+2)*52,X=t=>60+90*t,Y=d=>255-155*d
+   let ink=''
+   for(let i=-2;i<=3;i++)ink+=line(x(i),18,x(i),109,'var(--border)',1.2,'3 4')+word(x(i),130,String(i))
+   for(const [row,text,left,right,c] of [[30,'X',0,1,blue],[66,'z − Y',z-2,z,green],[102,'交集',l,u,gold]]){
+    ink+=word(51,row+5,text,c===gold?amber:c,'end')
+    ink+=line(x(-2),row,x(3),row,'var(--border)',1.5)
+    if(left<right)ink+=line(x(left),row,x(right),row,c,8)+dot(x(left),row,c,4)+dot(x(right),row,c,4)
+   }
+   ink+=line(51,255,342,255)+line(60,260,60,157)+word(26,158,'f(z)',blue)+word(350,259,'z')
+   ink+=path('M60 255L150 177.5H240L330 255','var(--wash)',blue,2.4)
+   ink+=word(38,183,'0.5')+line(60,177.5,150,177.5,grey,1.2,'3 4')
+   for(let i=0;i<=3;i++)ink+=word(X(i),275,String(i))
+   ink+=line(X(z),255,X(z),Y(density),amber,2,'5 4')+dot(X(z),Y(density),amber,5)+dot(X(z),Y(density),gold,3)
+   show(282,'上图的橙色交集长度除以二，得到下图梯形曲线的高度。',ink)
+   out.textContent='z = '+nice(z)
+   slider.setAttribute('aria-valuetext',nice(z))
+   const text=l>=u?'两个开区间没有交集，密度取 0。':'有效范围为 '+nice(l)+' &lt; x &lt; '+nice(u)+'。'+(z<1?'右端点随 z 向右移动。':z<=2?'交集覆盖整个 (0, 1)，长度保持为 1。':'左端点向右移动，交集缩短。')
+   answer.innerHTML='<b>f<sub>Z</sub>('+nice(z)+') = '+nice(u-l)+' / 2 = '+nice(density)+'</b><span>'+text+'</span>'
+  }
+  const draw=region?drawRegion:drawSum
+  buttons.forEach(a=>a.onclick=()=>{band=a.dataset.mode==='band';draw()})
+  slider.oninput=draw
+  box.querySelector('.fn-lreset').onclick=()=>{slider.value=slider.defaultValue;band=false;draw()}
+  const start=Array.from(host.children).find(p=>p.tagName==='P'&&p.textContent.includes(region?'两题只改了一个条件':'密度等于重叠长度的一半'))
+  if(start?.tagName==='P')start.after(box)
+  else heading.after(box)
+  draw()
+ }
+
  function init(){
   quantiles()
+  probabilityLabs()
   setOption('size',store.get('notes:size')||'normal',false)
   setOption('font',store.get('notes:font')||'sans',false)
   if(!web)root.setAttribute('saved-theme',store.get('theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'))
@@ -119,6 +229,22 @@ function setupReading(web=false){
 }
 
 topics["概率论"]=[
+ ["两个互斥事件各自的概率都大于 0。它们能独立吗？", "不能。交集概率为 0，而两个概率的乘积大于 0。"],
+ ["抽查中已知出现次品，怎样求它来自甲厂的概率？", "先用全概率公式算总次品率。甲厂份额乘甲厂次品率，再除以总次品率，即为所求。"],
+ ["分布函数在 a 处从 0.4 跳到 0.7，P(X = a) 是多少？", "跳跃量为 0.3。左极限给 P(X < a)，函数值给 P(X ≤ a)。"],
+ ["从有限总体不放回抽取若干件，数其中的次品，通常用哪种分布？", "总体中次品数固定、抽样等可能时用超几何分布。每抽一件，剩余构成会改变。"],
+ ["X 在 −1 到 1 上均匀，求 X² 的分布函数时，为什么要同时看两个根？", "0 < y < 1 时，X² ≤ y 等价于 −√y ≤ X ≤ √y。所求概率是 √y，不能只算正半轴。"],
+ ["在 x² < y < x、0 < x < 1 内，固定 y 后 x 怎么取？", "0 < y < 1 时，x 从 y 取到 √y。这样可沿横线求 Y 的边缘密度。"],
+ ["X 和 Y 独立，分别在 (0,1) 和 (0,2) 上均匀。为什么和的密度有一段平台？", "1 ≤ z ≤ 2 时，0 < x < 1 与 z − 2 < x < z 的交集长度始终是 1，所以密度保持在 1/2。"],
+ ["求 Y/X 的密度，反解 y = zx 后要乘哪个因子？", "乘 |x|，它是 y 对 z 的偏导绝对值。求乘积 XY 时反解 y = z/x，因子才是 1/|x|。"],
+ ["两个变量各自正态且不相关，能推出独立吗？", "单凭边缘正态还不够。若已知它们联合正态，不相关就能推出独立。"],
+ ["X 和 Y 相互独立，方差分别为 4 和 9。X − 2Y 的方差是多少？", "系数要平方。协方差为 0，方差为 4 + 4 × 9 = 40。"],
+ ["用正态近似整数计数，至少 65 次成功的连续性校正边界在哪里？", "取 64.5 右侧。这样整数 65 所在的整个单位区间都会算进去。"],
+ ["正态样本有 12 个，用样本均值代替未知总体均值后，离差平方和对应几个自由度？", "11 个。12 个离差的和为 0，少一个独立方向。"],
+ ["样本来自 U(0, θ)，为什么不能只对似然求导找解？", "θ 还决定支撑。用包含端点的密度版本时，θ 不能小于样本最大值，似然在可行域递减，最大值出现在边界。"],
+ ["评价估计量时，无偏是否一定意味着均方误差更小？", "不一定。均方误差等于方差加偏差的平方。小幅偏差有可能换来明显更小的方差。"],
+ ["两个独立样本的均值相减，计算标准误时方差项相加还是相减？", "相加后再开平方。相减改变了均值和协方差项的符号，独立时协方差为 0。"],
+ ["显著性水平 0.05，p 值为 0.08，能断言原假设正确吗？", "不能。当前证据不足以在该水平拒绝原假设。由 p 值也无法推算原假设为真的概率。"],
  ["高教社茆诗松版用下侧分位数。标准正态右尾留 5%，应查哪一列？","查左侧累计概率 0.95，对应约 1.645。0.05 列对应约 −1.645。"],
  ["双侧等尾置信水平为 95%，为什么右端查 0.975？","总尾部概率 0.05 平分，右侧留 0.025，临界点左边累计概率为 0.975。"],
  ["卡方分布的下侧 0.025 分位数，能否直接把下侧 0.975 分位数取负？","不能。卡方变量非负，应分别查两端。方差在枢轴量的分母，解区间时用较大分位数作左端分母。"],
