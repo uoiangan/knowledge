@@ -13,7 +13,7 @@ description: '数据结构与算法设计、模电、数电、复变、电路、
 
 **数学与编程**　[复变与留数](complex/exam-complex.md) · [冲激和广义函数](complex/exam-delta.md) · [相量与三相](circuits/exam-circuits.md) · [高程综合题](cpp/exam-cpp.md)
 
-**概率论与数理统计**　[分布函数](probability/exam-distribution.md) · [上下侧分位数](probability/exam-quantiles.md) · [区间估计](probability/exam-intervals.md) · [假设检验](probability/exam-tests.md)
+**概率论与数理统计**　[9 章总览](probability/index.md) · [卷积与极值](probability/exam-convolution.md) · [最大似然](probability/exam-likelihood.md) · [分布函数](probability/exam-distribution.md) · [上下侧分位数](probability/exam-quantiles.md) · [区间估计](probability/exam-intervals.md) · [假设检验](probability/exam-tests.md)
 
 ## 课程笔记
 
@@ -23,7 +23,7 @@ description: '数据结构与算法设计、模电、数电、复变、电路、
 - [数据结构与算法设计](dsa/index.md) 11 章复习、排序推演与算法设计
 - [高级语言程序设计](cpp/index.md) C++ 输入、数组、指针与对象
 - [数字电子技术](digital/index.md) 组合与时序电路 · 含实验
-- [概率论与数理统计](probability/index.md) 分布、分位数、区间估计与检验
+- [概率论与数理统计](probability/index.md) 9 章复习 · 概率模型与统计推断
 
 ## 动手实践
 
