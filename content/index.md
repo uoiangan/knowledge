@@ -11,7 +11,9 @@ description: '数据结构与算法设计、模电、数电、复变、电路、
 
 **电路电子技术**　[模电 1–4](analog/index.md) · [数电 1–8](digital/index.md) · [负反馈与功放](analog/exam-feedback.md) · [计数器与自启动](digital/exam-counters.md)
 
-**数学与编程**　[复变与留数](complex/exam-complex.md) · [冲激和广义函数](complex/exam-delta.md) · [相量与三相](circuits/exam-circuits.md) · [高程综合题](cpp/exam-cpp.md) · [概率分布](probability/exam-distribution.md)
+**数学与编程**　[复变与留数](complex/exam-complex.md) · [冲激和广义函数](complex/exam-delta.md) · [相量与三相](circuits/exam-circuits.md) · [高程综合题](cpp/exam-cpp.md)
+
+**概率论与数理统计**　[分布函数](probability/exam-distribution.md) · [上下侧分位数](probability/exam-quantiles.md) · [区间估计](probability/exam-intervals.md) · [假设检验](probability/exam-tests.md)
 
 ## 课程笔记
 
@@ -20,8 +22,8 @@ description: '数据结构与算法设计、模电、数电、复变、电路、
 - [模拟电子技术](analog/index.md) 偏置、负反馈、运放与振荡
 - [数据结构与算法设计](dsa/index.md) 11 章复习、排序推演与算法设计
 - [高级语言程序设计](cpp/index.md) C++ 输入、数组、指针与对象
-- [数字逻辑](digital/index.md) 逻辑化简、组合电路与时序
-- [概率论与数理统计](probability/index.md) 第 2 章 · 分布、密度与变量变换
+- [数字电子技术](digital/index.md) 组合与时序电路 · 含实验
+- [概率论与数理统计](probability/index.md) 分布、分位数、区间估计与检验
 
 ## 动手实践
 
