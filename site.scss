@@ -1,0 +1,49 @@
+:root {
+ --bodyFont: "Segoe UI", "PingFang SC","Microsoft YaHei",sans-serif;
+ --headerFont: var(--bodyFont);
+ --codeFont: "Cascadia Code", Consolas, monospace;
+}
+body{letter-spacing:.012em}
+.page article p,.page article li{line-height:1.95;overflow-wrap:anywhere}
+article h2 {margin:2.2em 0 .7em;letter-spacing:-.02em;font-size:1.36em}
+article h3{line-height:1.55}
+.page-title a{font-size:19px;letter-spacing:.085em;display:flex;align-items:center;gap:10px}
+.page-title a::before{content:"∪";font-family:Georgia;font-weight:700;background:var(--secondary);color:var(--light);display:inline-grid;place-items:center;border-radius:8px;width:30px;height:30px;line-height:1}
+.article-title{font-size:clamp(1.65rem,3vw,2.12rem);line-height:1.4;letter-spacing:-.02em}
+.page .page-listing{display:none}
+article a.internal{background:transparent;border-bottom:1px solid var(--lightgray);padding:0}
+article blockquote{padding:.05rem 1.15rem; border-left:3px solid var(--secondary);background:color-mix(in srgb,var(--secondary) 5%,transparent);margin:1.2rem 0}
+article li+li{margin-top:.32rem}
+.page article .katex-display {font-size:1.01em;overflow:auto hidden;padding: .5em 0;margin: .8em 0}
+article .katex{font-size:1.09em}
+.explorer-content .folder-container div>a,.explorer-content .folder-container div>button{font-size:.97rem}
+.explorer-content ul li a{line-height:1.55}
+.explorer-content ul li{padding:.14em 0}
+.breadcrumb-container{font-size:.88rem}
+body[data-slug="index"] {
+ .article-title{font-size:clamp(2.3em,4.5vw,3.35em);font-family:Georgia,"Songti SC","SimSun",serif;letter-spacing:.05em;font-weight:700}
+ .page-header::before{content:"UOIANGAN   /   FIELD NOTES";font:600 .73rem var(--codeFont);letter-spacing:.16em;color:var(--secondary);display:block;margin-bottom:1rem}
+ article>p:first-child {color:var(--darkgray);margin-top:.65rem;font-size:1.05rem}
+ article h2{margin-top:1.6rem}
+ article>ul{padding:0;display:grid;grid-template-columns:1fr 1fr;gap:12px;list-style:none;counter-reset:section}
+ article>ul>li{margin:0;position:relative;counter-increment:section;isolation:isolate;padding:1.2rem 1rem .9rem;border:1px solid var(--lightgray);border-radius:10px;font-size:.88rem;line-height:1.7}
+ article>ul>li::before{content:"0" counter(section) "   /";display:block;white-space:pre;font: .75rem var(--codeFont);letter-spacing:.05em;color:var(--secondary)}
+ article>ul>li::after{content:"↗";position:absolute;right:1rem;top:.67rem;color:var(--secondary);z-index:-1}
+ article>ul>li:hover{border-color:var(--secondary);background:color-mix(in srgb,var(--secondary) 4%,transparent)}
+ article>ul>li a{display:block;font-weight:700;font-size:1.15rem;border:0;color:var(--dark);margin:.45rem 0 .24rem}
+ article>ul>li a::after {content:"";position:absolute;inset:0}
+}
+#recall{margin:1.6rem 0;padding:1.2rem 1.35rem;border-top:2px solid var(--secondary);background:color-mix(in srgb,var(--secondary) 6%,var(--light));border-radius:4px 4px 12px 12px}
+#recall .toolbar{display:flex;align-items:center;gap:.65rem;flex-wrap:wrap}
+#recall .toolbar strong{margin-right:auto;font-size:.88rem;color:var(--secondary)}
+#recall p{font-size:1.06rem;font-weight:600;margin: .75em 0}
+#recall button,#recall select{font:inherit;font-size:.86rem;padding:.4rem .7rem;border-radius:6px;background:var(--light);border:1px solid var(--lightgray);color:var(--dark);cursor:pointer}
+#recall button:first-child{color:var(--light);background:var(--secondary);border-color:transparent}
+#recall .answer{margin:1rem 0 0;line-height:1.8;color:var(--darkgray)}
+#progress{display:flex;gap:.7rem;align-items:center;border-top:1px solid var(--lightgray);padding-top:1.3rem;margin:2rem 0 0;color:var(--secondary)}
+#progress input{accent-color:var(--secondary);width:18px;height:18px}
+@media(min-width:801px){.page #quartz-body .sidebar{padding-top:4rem}.page #quartz-body .page-header{margin-top:4rem}.page #quartz-body .sidebar.left{gap:1.55rem}}
+@media(max-width:800px){.page-title a{font-size:15px;gap:6px}.page-title a::before{width:24px;height:24px}body[data-slug="index"] article>ul{gap:9px}body[data-slug="index"] article>ul>li{padding:1rem .75rem .8rem;font-size:.81rem}body[data-slug="index"] article>ul>li a{font-size:1.04rem}.page #quartz-body .page-header{margin-top:1em}#recall{padding:.95rem}article ul,article ol{padding-left:1.4rem}}
+@media(max-width:360px){body[data-slug="index"] article>ul{grid-template-columns:1fr}}
+@media print{*{color:#000!important;background:white!important}.sidebar,footer,#progress,#recall{display:none!important}}
+#progress input{margin:0;transform:none;cursor:pointer}#progress{cursor:pointer}body[data-slug="index"] .page article ul li a {font-family:var(--headerFont)}.page article .katex-display > .katex{min-width:min-content;text-align:center}

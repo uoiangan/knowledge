@@ -1,0 +1,13 @@
+*
+!/.gitignore
+!/content/
+!/content/**/
+!/content/**/*.md
+!/README.md
+!/site.scss
+!/guard.py
+!/build.mjs
+!/study.js
+!/.github/
+!/.github/workflows/
+!/.github/workflows/pages.yml
