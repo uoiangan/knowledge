@@ -6,7 +6,7 @@
 
 ## 考点与讲解
 
-[数据结构 11 章](content/dsa/index.md) · [模电第 1–4 项](content/analog/index.md) · [数电第 5–12 项](content/digital/index.md) · [复变 4.2](content/complex/exam-delta.md)
+[数据结构 11 章](content/dsa/index.md) · [模电第 1–4 项](content/analog/index.md) · [数电第 1–8 项](content/digital/index.md) · [复变 4.2](content/complex/exam-delta.md)
 
 ## 目录
 

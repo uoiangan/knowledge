@@ -9,7 +9,7 @@ description: '数据结构与算法设计、模电、数电、复变、电路、
 
 **数据结构与算法设计**　[11 章总览](dsa/index.md) · [内部排序](dsa/exam-06.md) · [递归与分治](dsa/exam-08.md) · [贪心](dsa/exam-09.md) · [动态规划](dsa/exam-10.md) · [回溯](dsa/exam-11.md)
 
-**电路电子技术**　[模电 1–4](analog/index.md) · [数电 5–12](digital/index.md) · [负反馈与功放](analog/exam-feedback.md) · [计数器与自启动](digital/exam-counters.md)
+**电路电子技术**　[模电 1–4](analog/index.md) · [数电 1–8](digital/index.md) · [负反馈与功放](analog/exam-feedback.md) · [计数器与自启动](digital/exam-counters.md)
 
 **数学与编程**　[复变与留数](complex/exam-complex.md) · [冲激和广义函数](complex/exam-delta.md) · [相量与三相](circuits/exam-circuits.md) · [高程综合题](cpp/exam-cpp.md) · [概率分布](probability/exam-distribution.md)
 
